@@ -10,16 +10,7 @@
     { "name": "agent-question-generation-task-dlq", "vhost": "/", "durable": true, "auto_delete": false, "arguments": {} },
     { "name": "agent-question-generation-results-queue", "vhost": "/", "durable": true, "auto_delete": false,
       "arguments": { "x-dead-letter-exchange": "question-generation.dlx", "x-dead-letter-routing-key": "agent-question-generation-results-dlq" } },
-    { "name": "agent-question-generation-results-dlq", "vhost": "/", "durable": true, "auto_delete": false, "arguments": {} },
-    { "name": "ingestion.commands", "vhost": "/", "durable": true, "auto_delete": false,
-      "arguments": { "x-dead-letter-exchange": "", "x-dead-letter-routing-key": "ingestion.commands.dlq" } },
-    { "name": "ingestion.commands.dlq", "vhost": "/", "durable": true, "auto_delete": false, "arguments": {} },
-    { "name": "job.status.events", "vhost": "/", "durable": true, "auto_delete": false,
-      "arguments": { "x-dead-letter-exchange": "", "x-dead-letter-routing-key": "job.status.events.dlq" } },
-    { "name": "job.status.events.dlq", "vhost": "/", "durable": true, "auto_delete": false, "arguments": {} },
-    { "name": "ingestion.results", "vhost": "/", "durable": true, "auto_delete": false,
-      "arguments": { "x-dead-letter-exchange": "", "x-dead-letter-routing-key": "ingestion.results.dlq" } },
-    { "name": "ingestion.results.dlq", "vhost": "/", "durable": true, "auto_delete": false, "arguments": {} }
+    { "name": "agent-question-generation-results-dlq", "vhost": "/", "durable": true, "auto_delete": false, "arguments": {} }
   ],
   "bindings": [
     { "source": "question-generation.direct", "vhost": "/", "destination": "agent-question-generation-task-queue", "destination_type": "queue", "routing_key": "generation.task", "arguments": {} },

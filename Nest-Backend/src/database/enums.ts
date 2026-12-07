@@ -1,0 +1,33 @@
+export enum AssessmentStatus {
+  DRAFT = 'DRAFT',
+  GENERATING = 'GENERATING',
+  READY = 'READY',
+  FAILED = 'FAILED',
+}
+
+export enum QuestionType {
+  MULTIPLE_CHOICE = 'MULTIPLE_CHOICE',
+  MULTIPLE_CHOICE_MULTI_SELECT = 'MULTIPLE_CHOICE_MULTI_SELECT',
+  SCENARIO_BASED = 'SCENARIO_BASED',
+  MATCHING = 'MATCHING',
+}
+
+export enum JobScope {
+  ASSESSMENT = 'ASSESSMENT',
+  LEARNING_OBJECT = 'LEARNING_OBJECT',
+}
+
+export enum JobStatus {
+  PENDING_PUBLISH = 'PENDING_PUBLISH',
+  QUEUED = 'QUEUED',
+  RUNNING = 'RUNNING',
+  COMPLETED = 'COMPLETED',
+  FAILED = 'FAILED',
+  CANCELLED = 'CANCELLED',
+}
+
+export const TERMINAL_JOB_STATUSES = new Set<JobStatus>([
+  JobStatus.COMPLETED,
+  JobStatus.FAILED,
+  JobStatus.CANCELLED,
+]);
